@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linda's Beauty — Hair & Skin Products</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f0f4f8;
+      color: #1a2a3a;
+      line-height: 1.6;
+    }
+
+    /* ─── Header ─── */
+    header {
+      background: linear-gradient(135deg, #0b3d5c, #14627a);
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+    }
+    header h1 { font-size: 2.2rem; letter-spacing: 1px; }
+    header .highlight { color: #f5d633; }
+    header p { font-size: 1rem; opacity: 0.9; margin-top: 0.4rem; }
+
+    /* ─── Nav tabs ─── */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .tabs button {
+      padding: 0.6rem 1.6rem;
+      border: 2px solid #14627a;
+      background: transparent;
+      color: #14627a;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tabs button.active,
+    .tabs button:hover {
+      background: #14627a;
+      color: #fff;
+    }
+
+    /* ─── Products grid ─── */
+    .products {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #0b3d5c, #1a7a8a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .card-body {
+      padding: 1.2rem;
+    }
+    .card-body h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #0b3d5c; }
+    .card-body .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #c8a415;
+    }
+    .card-body .desc {
+      font-size: 0.85rem;
+      color: #5a6a7a;
+      margin: 0.4rem 0 0.8rem;
+    }
+    .card-body .order-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 0.65rem;
+      background: #f5d633;
+      color: #0b3d5c;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+    .card-body .order-btn:hover { background: #e0c020; }
+
+    /* ─── How to order section ─── */
+    .how-to-order {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 2rem 1.5rem;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+      text-align: center;
+    }
+    .how-to-order h2 { color: #0b3d5c; margin-bottom: 1rem; }
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .step {
+      flex: 1;
+      min-width: 180px;
+      max-width: 200px;
+      padding: 1rem;
+    }
+    .step .num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #f5d633;
+      color: #0b3d5c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .step h4 { font-size: 0.95rem; margin-bottom: 0.3rem; color: #0b3d5c; }
+    .step p { font-size: 0.82rem; color: #5a6a7a; }
+
+    /* ─── Contact banner ─── */
+    .contact-banner {
+      background: linear-gradient(135deg, #0b3d5c, #14627a);
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 2rem;
+    }
+    .contact-banner h2 { margin-bottom: 0.5rem; }
+    .contact-banner .phone {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin: 0.5rem 0;
+      color: #f5d633;
+    }
+    .contact-banner .phone a {
+      color: #f5d633;
+      text-decoration: none;
+    }
+    .contact-banner p { opacity: 0.9; font-size: 0.9rem; }
+    .contact-banner .location {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 0.3rem;
+    }
+    .contact-banner .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .contact-banner .cta-btn {
+      padding: 0.7rem 2rem;
+      border: 2px solid #f5d633;
+      border-radius: 25px;
+      color: #f5d633;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .contact-banner .cta-btn:hover {
+      background: #f5d633;
+      color: #0b3d5c;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.82rem;
+      color: #7a8a9a;
+      background: #0b3d5c;
+      color: #aac;
+    }
+
+    /* ─── Modal ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+    .modal h3 { color: #0b3d5c; margin-bottom: 0.5rem; }
+    .modal p { font-size: 0.9rem; color: #3a4a5a; margin-bottom: 1rem; }
+    .modal .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .modal .modal-actions a {
+      padding: 0.7rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .modal .call-btn { background: #14627a; color: #fff; }
+    .modal .call-btn:hover { background: #0b3d5c; }
+    .modal .whatsapp-btn { background: #25D366; color: #fff; }
+    .modal .whatsapp-btn:hover { background: #1da851; }
+    .modal .close-btn {
+      background: transparent;
+      border: 1px solid #ccc;
+      color: #5a6a7a;
+      cursor: pointer;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Root Revival <span class="highlight">Oil</span></h1>
+    <p>Premium Hair & Skin Products — Dormaa Ahenkro</p>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <button class="active" onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('hair')">Hair</button>
+    <button onclick="filterProducts('skin')">Skin</button>
+  </nav>
+
+  <!-- Products -->
+  <section class="products" id="products">
+
+    <!-- Hair products -->
+    <div class="card" data-category="hair">
+      <div class="card-img">🌿</div>
+      <div class="card-body">
+        <h3>Root Revival Oil</h3>
+        <p class="desc">Scalp & hair nourishing elixir with coconut oil, jojoba oil, aloe vera, rosemary & clove. 100% organic.</p>
+        <p class="price">GHS 50</p>
+        <button class="order-btn" onclick="openOrder('Root Revival Oil', 'GHS 50')">Order Now</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="hair">
+      <div class="card-img">✨</div>
+      <div class="card-body">
+        <h3>Deep Conditioning Mask</h3>
+        <p class="desc">Intense moisture treatment for dry & damaged hair.</p>
+        <p class="price">GHS 45</p>
+        <button class="order-btn" onclick="openOrder('Deep Conditioning Mask', 'GHS 45')">Order Now</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="hair">
+      <div class="card-img">🧴</div>
+      <div class="card-body">
+        <h3>Silk Protein Shampoo</h3>
+        <p class="desc">Gentle cleansing with silk proteins for silky smooth hair.</p>
+        <p class="price">GHS 40</p>
+        <button class="order-btn" onclick="openOrder('Silk Protein Shampoo', 'GHS 40')">Order Now</button>
+      </div>
+    </div>
+
+    <!-- Skin products -->
+    <div class="card" data-category="skin">
+      <div class="card-img">🧖‍♀️</div>
+      <div class="card-body">
+        <h3>Glow Brightening Serum</h3>
+        <p class="desc">Vitamin C serum for a radiant, even-toned complexion.</p>
+        <p class="price">GHS 60</p>
+        <button class="order-btn" onclick="openOrder('Glow Brightening Serum', 'GHS 60')">Order Now</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="skin">
+      <div class="card-img">🌸</div>
+      <div class="card-body">
+        <h3>Shea Butter Body Lotion</h3>
+        <p class="desc">Rich, all-day moisture with pure African shea butter.</p>
+        <p class="price">GHS 35</p>
+        <button class="order-btn" onclick="openOrder('Shea Butter Body Lotion', 'GHS 35')">Order Now</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="skin">
+      <div class="card-img">☀️</div>
+      <div class="card-body">
+        <h3>SPF 50 Sunscreen</h3>
+        <p class="desc">Lightweight, non-greasy protection for all skin types.</p>
+        <p class="price">GHS 55</p>
+        <button class="order-btn" onclick="openOrder('SPF 50 Sunscreen', 'GHS 55')">Order Now</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- How to order -->
+  <section class="how-to-order">
+    <h2>How to Order</h2>
+    <p>Ordering is simple! Just 3 easy steps:</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Choose Product</h4>
+        <p>Browse our collection and pick what you love.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Call or WhatsApp</h4>
+        <p>Reach out to place your order and confirm details.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Pay & Receive</h4>
+        <p>Pay via Mobile Money and get your products delivered.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact banner -->
+  <section class="contact-banner">
+    <h2>Ready to Order?</h2>
+    <div class="phone"><a href="tel:+2330244730118">0244 730 118</a></div>
+    <p>Call or WhatsApp us to place your order. Pay via Mobile Money.</p>
+    <p class="location">Dormaa Ahenkro, Ghana</p>
+    <div class="cta-buttons">
+      <a href="tel:+2330244730118" class="cta-btn">Call Now</a>
+      <a href="https://wa.me/2330244730118?text=Hi%20Linda!%20I'd%20like%20to%20place%20an%20order" class="cta-btn">WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Linda's Beauty. Handcrafted with care. All rights reserved.
+  </footer>
+
+  <!-- Order modal -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <h3 id="modalProduct">Product Name</h3>
+      <p id="modalPrice">Price</p>
+      <p>To order, call or WhatsApp us with the product name:</p>
+      <div class="modal-actions">
+        <a href="tel:+2330244730118" class="modal-actions a call-btn">Call to Order</a>
+        <a id="whatsappLink" href="#" class="modal-actions a whatsapp-btn">WhatsApp Order</a>
+        <button class="close-btn" onclick="closeOrder()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Filter products by category
+    function filterProducts(cat) {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        if (cat === 'all' || card.dataset.category === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Open order modal
+    function openOrder(name, price) {
+      document.getElementById('modalProduct').textContent = name;
+      document.getElementById('modalPrice').textContent = price;
+      const msg = encodeURIComponent(`Hi Linda! I'd like to order: ${name} (${price})`);
+      document.getElementById('whatsappLink').href = `https://wa.me/2330244730118?text=${msg}`;
+      document.getElementById('orderModal').classList.add('active');
+    }
+
+    // Close order modal
+    function closeOrder() {
+      document.getElementById('orderModal').classList.remove('active');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('orderModal').addEventListener('click', function(e) {
+      if (e.target === this) closeOrder();
+    });
+  </script>
+
+</body>
+</html>
